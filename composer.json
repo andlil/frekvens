@@ -1,0 +1,20 @@
+{
+    "name": "andlil/frekvens",
+    "description": "Visar aktuell nätfrekvens från MQTT som ett live-diagram",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "react/event-loop": "^1.5",
+        "react/http": "^1.11",
+        "react/socket": "^1.16",
+        "react/stream": "^1.4"
+    },
+    "autoload": {
+        "psr-4": { "Frekvens\\": "src/" }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

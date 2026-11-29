@@ -1,0 +1,4 @@
+vendor
+.git
+docker-compose.yml
+README.md

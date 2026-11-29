@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nätfrekvens</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div>
+        <h1>Nätfrekvens</h1>
+        <p class="sub">Livevärden från MQTT · normalband 49,8–50,2 Hz</p>
+      </div>
+      <div class="conn" id="conn" data-state="pending">
+        <span class="conn-dot" aria-hidden="true"></span>
+        <span id="conn-text">Ansluter…</span>
+      </div>
+    </header>
+
+    <section class="hero" aria-live="polite">
+      <div class="hero-value">
+        <span id="current">–</span><span class="unit">Hz</span>
+      </div>
+      <div class="hero-meta">
+        <span class="status" id="status" data-state="none">
+          <span class="status-icon" id="status-icon" aria-hidden="true">•</span>
+          <span id="status-text">Väntar på data</span>
+        </span>
+        <span class="age" id="age"></span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Statistik för vald period">
+      <div class="stat"><span class="stat-label">Lägst</span><span class="stat-value" id="s-min">–</span></div>
+      <div class="stat"><span class="stat-label">Högst</span><span class="stat-value" id="s-max">–</span></div>
+      <div class="stat"><span class="stat-label">Medel</span><span class="stat-value" id="s-mean">–</span></div>
+      <div class="stat"><span class="stat-label">Mätpunkter</span><span class="stat-value" id="s-count">–</span></div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>Frekvens över tid</h2>
+        <div class="ranges" role="group" aria-label="Tidsperiod">
+          <button type="button" data-range="300">5 min</button>
+          <button type="button" data-range="900">15 min</button>
+          <button type="button" data-range="3600">1 h</button>
+          <button type="button" data-range="21600">6 h</button>
+          <button type="button" data-range="86400">24 h</button>
+        </div>
+      </div>
+      <div class="chart-wrap" id="chart-wrap">
+        <canvas id="chart" role="img" aria-label="Linjediagram över nätfrekvens mellan 49,5 och 50,5 Hz"></canvas>
+        <div class="tooltip" id="tooltip" hidden></div>
+        <div class="empty" id="empty" hidden>Ingen data ännu för vald period</div>
+      </div>
+      <div class="legend">
+        <span class="key"><span class="swatch line"></span>Frekvens</span>
+        <span class="key" id="band-key" hidden><span class="swatch band"></span>Min–max per tidsintervall</span>
+        <span class="key"><span class="swatch limit"></span>Gränser 49,8 / 50,2 Hz</span>
+      </div>
+    </section>
+
+    <details class="card table-card">
+      <summary>Senaste mätvärden</summary>
+      <table>
+        <thead><tr><th scope="col">Tid</th><th scope="col" class="num">Frekvens (Hz)</th></tr></thead>
+        <tbody id="recent"></tbody>
+      </table>
+    </details>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
