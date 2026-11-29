@@ -35,10 +35,23 @@ realistiska frekvensvärden:
 docker compose --profile demo up --build
 ```
 
-Med en egen broker räcker `docker compose up -d --build` med `MQTT_HOST` m.fl.
-satta i miljön eller i en `.env`-fil.
+### Med egen broker via docker compose
+
+Kopiera mallen och fyll i dina uppgifter (broker, topic, inloggning):
+
+```bash
+cp .env.example .env
+```
+
+```bash
+docker compose up -d --build
+```
+
+`.env` läses automatiskt av docker compose och checkas inte in i git.
 
 ## Konfiguration (miljövariabler)
+
+Alla finns med kommentarer i `.env.example`.
 
 | Variabel          | Standard          | Beskrivning |
 |-------------------|-------------------|-------------|
@@ -50,7 +63,8 @@ satta i miljön eller i en `.env`-fil.
 | `MQTT_PASSWORD`   | –                 | Lösenord |
 | `MQTT_CLIENT_ID`  | slumpat           | Klient-id |
 | `MQTT_JSON_KEY`   | –                 | Fält att läsa om payload är JSON, t.ex. `frequency` eller `grid.freq` |
-| `HTTP_PORT`       | `8080`            | Webbserverns port |
+| `HTTP_PORT`       | `8080`            | Webbserverns port i containern |
+| `WEB_PORT`        | `8080`            | Port på värddatorn (endast docker compose) |
 | `RETENTION_HOURS` | `24`              | Hur länge data sparas |
 | `MAX_POINTS`      | `200000`          | Max antal punkter i minnet (räcker för ~2 värden/s i 24 h) |
 | `PHP_MEMORY_LIMIT`| `64M`             | PHP:s minnesgräns |
