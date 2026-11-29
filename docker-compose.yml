@@ -3,6 +3,11 @@ services:
     build: .
     image: frekvens:latest
     restart: unless-stopped
+    # Uppmätt: ~14 MB med full buffert (200 000 punkter). Gränsen ger gott om
+    # marginal för många samtidiga webbläsare. PHP:s egen gräns (64M) slår
+    # till före containerns, så ett eventuellt fel syns tydligt i loggen.
+    mem_limit: 128m
+    memswap_limit: 128m
     ports:
       - "8080:8080"
     environment:
@@ -13,11 +18,13 @@ services:
       MQTT_PASSWORD: ${MQTT_PASSWORD:-}
       MQTT_TLS: ${MQTT_TLS:-false}
       MQTT_JSON_KEY: ${MQTT_JSON_KEY:-}
+      PHP_MEMORY_LIMIT: ${PHP_MEMORY_LIMIT:-64M}
 
   # --- Endast för test: starta med `docker compose --profile demo up` ---
   mosquitto:
     image: eclipse-mosquitto:2
     profiles: ["demo"]
+    mem_limit: 64m
     volumes:
       - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
     ports:
@@ -28,6 +35,7 @@ services:
     profiles: ["demo"]
     depends_on: [mosquitto, frekvens]
     command: ["php", "bin/simulate.php"]
+    mem_limit: 64m
     environment:
       MQTT_HOST: mosquitto
       MQTT_TOPIC: ${MQTT_TOPIC:-grid/frequency}

@@ -12,7 +12,7 @@ FROM php:8.3-cli-alpine
 # pcntl behövs för att containern ska stängas snyggt vid SIGTERM.
 # (Tidszon hanteras av PHP:s inbyggda tidszonsdatabas, ingen tzdata behövs.)
 RUN docker-php-ext-install pcntl \
- && printf "memory_limit=256M\ndate.timezone=\${TZ}\n" > /usr/local/etc/php/conf.d/frekvens.ini
+ && printf "memory_limit=\${PHP_MEMORY_LIMIT}\ndate.timezone=\${TZ}\n" > /usr/local/etc/php/conf.d/frekvens.ini
 
 WORKDIR /app
 COPY --from=vendor /app/vendor ./vendor
@@ -21,6 +21,7 @@ COPY src ./src
 COPY public ./public
 
 ENV TZ=Europe/Stockholm \
+    PHP_MEMORY_LIMIT=64M \
     HTTP_PORT=8080 \
     MQTT_HOST=localhost \
     MQTT_PORT=1883 \

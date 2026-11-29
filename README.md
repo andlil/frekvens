@@ -53,6 +53,7 @@ satta i miljön eller i en `.env`-fil.
 | `HTTP_PORT`       | `8080`            | Webbserverns port |
 | `RETENTION_HOURS` | `24`              | Hur länge data sparas |
 | `MAX_POINTS`      | `200000`          | Max antal punkter i minnet (räcker för ~2 värden/s i 24 h) |
+| `PHP_MEMORY_LIMIT`| `64M`             | PHP:s minnesgräns |
 | `TZ`              | `Europe/Stockholm`| Tidszon för loggar |
 
 ### Godkända payloads
@@ -77,7 +78,9 @@ skickas komprimerade (min/max/medel per tidsintervall), så att även 24 h med
 många värden per sekund laddas snabbt och toppar fortfarande syns som ett
 ljusblått band.
 
-Ett dygn med ett värde per sekund tar ungefär 6 MB minne.
+Ett dygn med ett värde per sekund tar ungefär 6 MB minne. I `docker-compose.yml`
+är containern begränsad till 128 MB (`mem_limit`) och PHP till 64 MB. Höjer du
+`MAX_POINTS` kraftigt, höj båda.
 
 Övriga endpoints: `GET /api/status` (anslutning, antal punkter, senaste värde)
 och `GET /healthz` (används av Dockers healthcheck).
