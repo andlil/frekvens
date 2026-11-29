@@ -1,0 +1,33 @@
+# Exempel: kör Frekvens bakom Traefik.
+#
+#   cp docker-compose.override.example.yml docker-compose.override.yml
+#
+# docker compose läser docker-compose.override.yml automatiskt och slår ihop
+# den med docker-compose.yml. Filen checkas inte in i git.
+#
+# Sätt värdnamnet i .env:  FREKVENS_HOST=frekvens.dindomän.se
+#
+# Anpassa till din Traefik-installation:
+#   - "traefik"     = det externa nätverk Traefik-containern sitter i
+#   - "websecure"   = namnet på din HTTPS-entrypoint
+#   - "letsencrypt" = namnet på din certresolver
+
+services:
+  frekvens:
+    # Ta bort den publicerade porten så att trafiken bara går via Traefik.
+    # Ta bort raden om du vill nå appen direkt på WEB_PORT också.
+    ports: !reset []
+    networks:
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik
+      - traefik.http.routers.frekvens.rule=Host(`${FREKVENS_HOST:-frekvens.example.se}`)
+      - traefik.http.routers.frekvens.entrypoints=websecure
+      - traefik.http.routers.frekvens.tls.certresolver=letsencrypt
+      # Porten i containern, inte WEB_PORT
+      - traefik.http.services.frekvens.loadbalancer.server.port=8080
+
+networks:
+  traefik:
+    external: true

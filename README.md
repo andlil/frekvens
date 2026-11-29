@@ -49,6 +49,20 @@ docker compose up -d --build
 
 `.env` läses automatiskt av docker compose och checkas inte in i git.
 
+### Bakom Traefik
+
+Kopiera exempelfilen och sätt `FREKVENS_HOST` i `.env`:
+
+```bash
+cp docker-compose.override.example.yml docker-compose.override.yml
+```
+
+Docker compose läser `docker-compose.override.yml` automatiskt. Den tar bort
+den publicerade porten och lägger till Traefik-etiketter. Anpassa nätverk,
+entrypoint och certresolver efter din Traefik (se kommentarerna i filen).
+Liveuppdateringen (Server-Sent Events) fungerar genom Traefik utan extra
+inställningar.
+
 ## Konfiguration (miljövariabler)
 
 Alla finns med kommentarer i `.env.example`.
