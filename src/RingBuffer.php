@@ -103,7 +103,7 @@ final class RingBuffer
                 $i = ($this->head + $k) % $this->capacity;
                 $val = $this->v[$i];
                 $out['t'][] = (int) round($this->t[$i] * 1000);
-                $out['avg'][] = round($val, 5);
+                $out['avg'][] = round($val, 2);
                 $min = min($min, $val);
                 $max = max($max, $val);
                 $sum += $val;
@@ -120,9 +120,9 @@ final class RingBuffer
                     return;
                 }
                 $out['t'][] = (int) round(($from + ($bucket + 0.5) * $width) * 1000);
-                $out['avg'][] = round($bSum / $bN, 5);
-                $out['lo'][] = round($bLo, 5);
-                $out['hi'][] = round($bHi, 5);
+                $out['avg'][] = round($bSum / $bN, 2);
+                $out['lo'][] = round($bLo, 2);
+                $out['hi'][] = round($bHi, 2);
             };
 
             for ($k = $start; $k < $this->count; $k++) {
@@ -149,9 +149,9 @@ final class RingBuffer
 
         $out['stats'] = [
             'count' => $n,
-            'min' => $n > 0 ? round($min, 5) : null,
-            'max' => $n > 0 ? round($max, 5) : null,
-            'mean' => $n > 0 ? round($sum / $n, 5) : null,
+            'min' => $n > 0 ? round($min, 2) : null,
+            'max' => $n > 0 ? round($max, 2) : null,
+            'mean' => $n > 0 ? round($sum / $n, 2) : null,
         ];
 
         return $out;

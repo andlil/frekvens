@@ -90,7 +90,7 @@ $mqtt->on('message', function (string $topic, string $payload) use ($buffer, $br
     }
     $t = $buffer->add(microtime(true), $value);
     $lastMessageAt = $t;
-    $broadcast('point', ['t' => (int) round($t * 1000), 'v' => round($value, 5)]);
+    $broadcast('point', ['t' => (int) round($t * 1000), 'v' => round($value, 2)]);
 });
 
 $mqtt->subscribe($config['mqtt_topic']);
@@ -141,7 +141,7 @@ $http = new HttpServer(function (ServerRequestInterface $request) use (
                 'mqtt'      => $mqttConnected,
                 'topic'     => $config['mqtt_topic'],
                 'points'    => $buffer->count(),
-                'last'      => $last ? ['t' => (int) round($last[0] * 1000), 'v' => $last[1]] : null,
+                'last'      => $last ? ['t' => (int) round($last[0] * 1000), 'v' => round($last[1], 2)] : null,
                 'retention' => $retention,
                 'clients'   => count($clients),
             ]);

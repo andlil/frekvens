@@ -14,7 +14,7 @@
   const wrap = $('chart-wrap');
   const tooltip = $('tooltip');
 
-  const nf3 = new Intl.NumberFormat('sv-SE', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  const nf2 = new Intl.NumberFormat('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const nf1 = new Intl.NumberFormat('sv-SE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const nfInt = new Intl.NumberFormat('sv-SE');
   const fmtTime = (ms, seconds) => new Date(ms).toLocaleTimeString('sv-SE',
@@ -118,7 +118,7 @@
     const status = $('status');
     if (!lastPoint) return;
     const v = lastPoint.v;
-    $('current').textContent = nf3.format(v);
+    $('current').textContent = nf2.format(v);
     if (v > LIMIT_HIGH) {
       status.dataset.state = 'high';
       $('status-icon').textContent = '▲';
@@ -158,15 +158,15 @@
       if (data.hi[i] > max) max = data.hi[i];
       sum += data.avg[i];
     }
-    $('s-min').textContent = nf3.format(min);
-    $('s-max').textContent = nf3.format(max);
-    $('s-mean').textContent = nf3.format(sum / n);
+    $('s-min').textContent = nf2.format(min);
+    $('s-max').textContent = nf2.format(max);
+    $('s-mean').textContent = nf2.format(sum / n);
     $('s-count').textContent = bucketed ? `${nfInt.format(n)} intervall` : nfInt.format(n);
   }
 
   function updateTable() {
     const rows = (recent.length ? recent : lastN(25)).map((p) =>
-      `<tr><td>${fmtTime(p.t, true)}</td><td class="num">${nf3.format(p.v)}</td></tr>`);
+      `<tr><td>${fmtTime(p.t, true)}</td><td class="num">${nf2.format(p.v)}</td></tr>`);
     $('recent').innerHTML = rows.join('') || '<tr><td colspan="2">Ingen data ännu</td></tr>';
   }
 
@@ -301,7 +301,7 @@
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (const col of cols) {
-        if (col.hi - col.lo > 0.0005) {
+        if (col.hi - col.lo > 0.005) {
           const x = col.c + 0.5;
           ctx.moveTo(x, yOf(col.hi) - 0.5);
           ctx.lineTo(x, yOf(col.lo) + 0.5);
@@ -371,10 +371,10 @@
     ctx.beginPath(); ctx.moveTo(Math.round(x) + 0.5, pad.top); ctx.lineTo(Math.round(x) + 0.5, pad.top + h); ctx.stroke();
     dot(x, y);
 
-    const span = data.hi[i] - data.lo[i] > 0.0005
-      ? `<div class="tt-time">min ${nf3.format(data.lo[i])} · max ${nf3.format(data.hi[i])}</div>` : '';
+    const span = data.hi[i] - data.lo[i] > 0.005
+      ? `<div class="tt-time">min ${nf2.format(data.lo[i])} · max ${nf2.format(data.hi[i])}</div>` : '';
     tooltip.innerHTML = `<div class="tt-time">${fmtTime(data.t[i], true)}</div>` +
-      `<div class="tt-value">${nf3.format(data.avg[i])} Hz${data.hi[i] - data.lo[i] > 0.0005 ? ' (medel)' : ''}</div>${span}`;
+      `<div class="tt-value">${nf2.format(data.avg[i])} Hz${data.hi[i] - data.lo[i] > 0.005 ? ' (medel)' : ''}</div>${span}`;
     tooltip.hidden = false;
     const tw = tooltip.offsetWidth;
     const left = x + 14 + tw > cssW ? x - 14 - tw : x + 14;

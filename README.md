@@ -86,9 +86,12 @@ Alla finns med kommentarer i `.env.example`.
 
 ### Godkända payloads
 
-`50.012`, `50,012`, `50.012 Hz` eller JSON som `{"frequency": 50.012}`. Utan
+`50.01`, `50,01`, `50.01 Hz` eller JSON som `{"frequency": 50.01}`. Utan
 `MQTT_JSON_KEY` används första numeriska fältet i JSON-objektet. Ogiltiga
 värden ignoreras och loggas. Tidsstämpeln är när servern tog emot värdet.
+
+Alla värden visas och skickas med **två decimaler**. Kommer fler decimaler in
+sparas de oavrundade, så att min, max och medel räknas på de exakta värdena.
 
 ## Hur det fungerar
 

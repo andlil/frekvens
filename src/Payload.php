@@ -7,8 +7,8 @@ namespace Frekvens;
 /**
  * Tolkar ett MQTT-meddelande som ett frekvensvärde.
  *
- * Godtar:  "50.012"   "50,012"   "50.012 Hz"
- *          {"frequency": 50.012}  (nyckel styrs av MQTT_JSON_KEY; utan den
+ * Godtar:  "50.01"   "50,01"   "50.01 Hz"
+ *          {"frequency": 50.01}   (nyckel styrs av MQTT_JSON_KEY; utan den
  *          används första numeriska fältet)
  */
 final class Payload
