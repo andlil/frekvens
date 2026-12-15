@@ -12,6 +12,14 @@ use SplFixedArray;
  */
 final class RingBuffer
 {
+    /**
+     * Diagrammets punkter skickas med fler decimaler än vad som visas som
+     * text (två), så att kurvan blir mjuk i stället för att gå i trappsteg
+     * om 0,01 Hz. Webbsidan avrundar själv till två decimaler i allt som
+     * visas som siffror.
+     */
+    public const CHART_DECIMALS = 4;
+
     /** @var SplFixedArray<float> */
     private SplFixedArray $t;
     /** @var SplFixedArray<float> */
@@ -103,7 +111,7 @@ final class RingBuffer
                 $i = ($this->head + $k) % $this->capacity;
                 $val = $this->v[$i];
                 $out['t'][] = (int) round($this->t[$i] * 1000);
-                $out['avg'][] = round($val, 2);
+                $out['avg'][] = round($val, self::CHART_DECIMALS);
                 $min = min($min, $val);
                 $max = max($max, $val);
                 $sum += $val;
@@ -120,9 +128,9 @@ final class RingBuffer
                     return;
                 }
                 $out['t'][] = (int) round(($from + ($bucket + 0.5) * $width) * 1000);
-                $out['avg'][] = round($bSum / $bN, 2);
-                $out['lo'][] = round($bLo, 2);
-                $out['hi'][] = round($bHi, 2);
+                $out['avg'][] = round($bSum / $bN, self::CHART_DECIMALS);
+                $out['lo'][] = round($bLo, self::CHART_DECIMALS);
+                $out['hi'][] = round($bHi, self::CHART_DECIMALS);
             };
 
             for ($k = $start; $k < $this->count; $k++) {

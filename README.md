@@ -90,8 +90,10 @@ Alla finns med kommentarer i `.env.example`.
 `MQTT_JSON_KEY` används första numeriska fältet i JSON-objektet. Ogiltiga
 värden ignoreras och loggas. Tidsstämpeln är när servern tog emot värdet.
 
-Alla värden visas och skickas med **två decimaler**. Kommer fler decimaler in
-sparas de oavrundade, så att min, max och medel räknas på de exakta värdena.
+Alla värden visas med **två decimaler**. Kommer fler decimaler in sparas de
+oavrundade, så att min, max och medel räknas på de exakta värdena. Diagrammet
+ritas med fyra decimalers precision så att kurvan blir mjuk i stället för att
+gå i trappsteg om 0,01 Hz.
 
 ## Hur det fungerar
 

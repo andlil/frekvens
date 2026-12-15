@@ -46,7 +46,8 @@ $loop->addPeriodicTimer($interval, function () use ($mqtt, $topic, &$f, &$drift)
     if (mt_rand(1, 600) === 1) {
         $f += 0.15 * $rand() * 1.5; // simulerad störning
     }
-    $mqtt->publish($topic, number_format($f, 2, '.', ''));
+    // Som en riktig mätare: tre decimaler (appen visar två)
+    $mqtt->publish($topic, number_format($f, 3, '.', ''));
 });
 
 $loop->run();

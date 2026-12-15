@@ -90,7 +90,7 @@ $mqtt->on('message', function (string $topic, string $payload) use ($buffer, $br
     }
     $t = $buffer->add(microtime(true), $value);
     $lastMessageAt = $t;
-    $broadcast('point', ['t' => (int) round($t * 1000), 'v' => round($value, 2)]);
+    $broadcast('point', ['t' => (int) round($t * 1000), 'v' => round($value, RingBuffer::CHART_DECIMALS)]);
 });
 
 $mqtt->subscribe($config['mqtt_topic']);
